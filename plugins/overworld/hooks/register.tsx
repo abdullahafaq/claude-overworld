@@ -99,7 +99,9 @@ export const register: Register = (on, options) => {
 
     if (!first || first === 'list' || first === 'help') {
       const current = String((await $.store.get(BIOME_KEY)) ?? DEFAULT_BIOME)
-      const rows = BIOMES.map(b => `${b.id === current ? '▶' : ' '} ${b.title.padEnd(13)} /overworld ${b.id.padEnd(7)} ${b.blurb}`)
+      const titleWidth = Math.max(...BIOMES.map(b => b.title.length))
+      const idWidth = Math.max(...BIOMES.map(b => b.id.length))
+      const rows = BIOMES.map(b => `${b.id === current ? '▶' : ' '} ${b.title.padEnd(titleWidth)} /overworld ${b.id.padEnd(idWidth)} ${b.blurb}`)
       return { text: `Overworld biomes:\n${rows.join('\n')}\n\n${HELP}` }
     }
 

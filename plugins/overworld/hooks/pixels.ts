@@ -89,10 +89,10 @@ export class Defs {
     return `url(#${id})`
   }
 
-  /** A top-to-bottom gradient through the given stops. */
-  vertical(stops: ReadonlyArray<readonly [number, string]>): string {
+  /** A top-to-bottom gradient through the given stops, each with an optional opacity (for fog and haze). */
+  vertical(stops: ReadonlyArray<readonly [number, string, number?]>): string {
     const id = `v${this.count++}`
-    this.parts.push(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`)
+    this.parts.push(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`)
     return `url(#${id})`
   }
 

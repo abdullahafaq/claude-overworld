@@ -1,9 +1,9 @@
-// The trailer: an animated SVG (README + site) cut from the real plugin art. One 52-second loop:
+// The trailer: an animated SVG (README + site) cut from the real plugin art. One 65-second loop:
 //
 //   0.0s   "Generating world": a block progress bar, then the OVERWORLD logo placed block by block
 //   4.6s   the app window. `/overworld <biome>` gets typed, a block wipe swaps the world, once per biome
-//   32.6s  the Party pane slides in and agents spawn as mobs; the test runner's creeper goes boom
-//   44.0s  a hotbar of every biome and the install line on a sign
+//   45.4s  the Party pane slides in and agents spawn as mobs; the test runner's creeper goes boom
+//   57.0s  a hotbar of every biome and the install line on a sign
 //
 // Transitions are block wipes and stepped moves, slow enough to never flicker (every cycle 1s or more).
 // Reduce motion shows the last frame only.
@@ -14,7 +14,11 @@ import { PALETTES } from '../plugins/overworld/hooks/palettes.ts'
 
 const W = 1600
 const H = 900
-const T = 52
+const T = 65
+/** Seconds each biome gets in the tour, when it starts, and when the finale takes over. */
+const SEG = 2.4
+const TOUR_START = 4.6
+const FINALE = 57
 const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,system-ui,sans-serif"
 const MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace"
 const SKY_TOP = '#0d1330'
@@ -28,6 +32,9 @@ const CREAM = '#fff4dc'
 const glow = id => (id === 'meadow' ? '#8fd08a' : PALETTES[id].roles.accent)
 
 const pct = s => ((s / T) * 100).toFixed(3)
+const NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
+/** The biome count in words, for the captions. */
+const COUNT = NUMBERS[BIOMES.length] ?? String(BIOMES.length)
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const rect = (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${extra ? ' ' + extra : ''}/>`
 const text = (x, y, size, fill, words, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}"${extra ? ' ' + extra : ''}>${esc(words)}</text>`
@@ -133,7 +140,7 @@ function opening(from, to) {
     rect(W / 2 - bar / 2, 460, bar, 32, '#141824', 'stroke="#3c4256" stroke-width="3"') + blocks + '</g>'
   return `<g class="${shown(from, to, true)}">` + loading +
     logo(W / 2 - 432, 300, 16, from + 2.1, to) +
-    `<g class="${stepIn(from + 3.2, to)}">${text(W / 2, 520, 30, '#d9d4f0', 'Your Claude Code chat, in ten pixel biomes.', 'text-anchor="middle"')}</g>` +
+    `<g class="${stepIn(from + 3.2, to)}">${text(W / 2, 520, 30, '#d9d4f0', `Your Claude Code chat, in ${COUNT} pixel biomes.`, 'text-anchor="middle"')}</g>` +
     '</g>'
 }
 
@@ -207,11 +214,18 @@ function wipes(times) {
   return `<clipPath id="body-clip"><rect x="${BODY.x}" y="${BODY.y}" width="${BODY.w}" height="${BODY.h}"/></clipPath><g clip-path="url(#body-clip)">${out}</g>`
 }
 
-function hotbar(cx, y, slot, gap, activeAt) {
-  const total = BIOMES.length * slot + (BIOMES.length - 1) * gap
+/** Where slot `i` of a hotbar sits: rows of `perRow`, each row centred on `cx`, `rowStep` apart. */
+function slotAt(i, cx, y, slot, gap, perRow, rowStep) {
+  const row = Math.floor(i / perRow)
+  const inRow = Math.min(perRow, BIOMES.length - row * perRow)
+  const total = inRow * slot + (inRow - 1) * gap
+  return { x: cx - total / 2 + (i % perRow) * (slot + gap), y: y + row * rowStep }
+}
+
+function hotbar(cx, y0, slot, gap, activeAt, perRow = BIOMES.length, rowStep = 0) {
   let out = ''
   BIOMES.forEach((b, i) => {
-    const x = cx - total / 2 + i * (slot + gap)
+    const { x, y } = slotAt(i, cx, y0, slot, gap, perRow, rowStep)
     out += rect(x - 3, y - 3, slot + 6, slot + 6, '#2a2c33') + scene(b, x, y, slot, slot) + rect(x, y, slot, slot, 'none', 'stroke="rgba(0,0,0,.5)" stroke-width="3"')
     if (activeAt) {
       const [from, to] = activeAt(i)
@@ -232,7 +246,7 @@ function tour(from, to, seg) {
     const e = i === BIOMES.length - 1 ? from + BIOMES.length * seg : from + (i + 1) * seg
     return `<g class="${stepIn(s + 0.1, e, 12)}">${sign(WIN.x, 740, 520, 110, [[esc(b.title), 30, 'font-weight="700"'], [esc(b.blurb.replace(/^[^.]+\.\s*/, '')), 16]])}</g>`
   }).join('')
-  const bar = hotbar(WIN.x + WIN.w - 290, 770, 50, 10, i => [from + i * seg, i === BIOMES.length - 1 ? from + BIOMES.length * seg : from + (i + 1) * seg])
+  const bar = hotbar(WIN.x + WIN.w - 290, 786, 34, 6, i => [from + i * seg, i === BIOMES.length - 1 ? from + BIOMES.length * seg : from + (i + 1) * seg])
   return `<g class="${shown(from, to)}">` + window + layers + wipes(boundaries) + `<g class="${shown(from, from + BIOMES.length * seg)}">${signs}${bar}</g>` + '</g>'
 }
 
@@ -284,33 +298,36 @@ function burst(cx, cy, at) {
 
 // ---------------------------------------------------------------- the finale
 
-/** Finale hotbar slot size and gap: ten slots across the frame. */
-const SLOT = 128
+/** Finale hotbar: nine slots to a row, like the real thing, with each biome's id under its slot. */
+const SLOT = 104
 const GAP = 12
+const PER_ROW = 9
+const ROW_STEP = SLOT + 52
 
 function finale(from, to) {
   return `<g class="${shown(from, to)} trfinal">` +
-    text(W / 2, 170, 54, CREAM, 'Pick your biome.', 'text-anchor="middle" font-weight="700"') +
-    `<g class="${stepIn(from + 0.4, to)}">${hotbar(W / 2, 260, SLOT, GAP)}</g>` +
-    BIOMES.map((b, i) => `<g class="${stepIn(from + 0.6 + i * 0.08, to, 10)}">${text(W / 2 - (BIOMES.length * SLOT + (BIOMES.length - 1) * GAP) / 2 + i * (SLOT + GAP) + SLOT / 2, 260 + SLOT + 34, 14, glow(b.id), b.id, `text-anchor="middle" font-family="${MONO}"`)}</g>`).join('') +
-    `<g class="${stepIn(from + 1.4, to)}">${sign(W / 2 - 440, 500, 880, 120, [[`<tspan fill="#c8f0a8">/plugin install</tspan> overworld --marketplace abdullahafaq/claude-overworld`, 21, `font-family="${MONO}"`], [`then <tspan fill="#c8f0a8">/overworld</tspan> · free, MIT, looks only`, 17]])}</g>` +
+    text(W / 2, 140, 54, CREAM, 'Pick your biome.', 'text-anchor="middle" font-weight="700"') +
+    `<g class="${stepIn(from + 0.4, to)}">${hotbar(W / 2, 196, SLOT, GAP, undefined, PER_ROW, ROW_STEP)}</g>` +
+    BIOMES.map((b, i) => {
+      const { x, y } = slotAt(i, W / 2, 196, SLOT, GAP, PER_ROW, ROW_STEP)
+      return `<g class="${stepIn(from + 0.6 + i * 0.06, to, 10)}">${text(x + SLOT / 2, y + SLOT + 30, 14, glow(b.id), b.id, `text-anchor="middle" font-family="${MONO}"`)}</g>`
+    }).join('') +
+    `<g class="${stepIn(from + 1.4, to)}">${sign(W / 2 - 440, 548, 880, 120, [[`<tspan fill="#c8f0a8">/plugin install</tspan> overworld --marketplace abdullahafaq/claude-overworld`, 21, `font-family="${MONO}"`], [`then <tspan fill="#c8f0a8">/overworld</tspan> · free, MIT, looks only`, 17]])}</g>` +
     '</g>'
 }
 
 export function trailer() {
   css = ''
   n = 0
-  const SEG = 2.8
-  const tourStart = 4.6
-  const tourEnd = tourStart + SEG * BIOMES.length // 32.6 with ten biomes
-  const body = opening(0, tourStart) +
-    tour(tourStart, 44, SEG) +
-    party(tourEnd, 44) +
-    finale(44, T)
+  const tourEnd = TOUR_START + SEG * BIOMES.length // 45.4 with seventeen biomes
+  const body = opening(0, TOUR_START) +
+    tour(TOUR_START, FINALE, SEG) +
+    party(tourEnd, FINALE) +
+    finale(FINALE, T)
 
   const stars = Array.from({ length: 60 }, (_, i) => rect((i * 263) % W, (i * 137) % 640, i % 5 ? 2 : 3, i % 5 ? 2 : 3, '#e8e4ff', `opacity="${0.3 + (i % 4) * 0.15}"`)).join('')
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Overworld trailer: a world generates and the OVERWORLD logo is built block by block; then the command /overworld is typed in a Claude Code window and each of the ten biomes swaps in with a block wipe; then the Party pane slides in and agents spawn as mobs, a creeper blowing up; it ends on a hotbar of every biome and the install command.">` +
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Overworld trailer: a world generates and the OVERWORLD logo is built block by block; then the command /overworld is typed in a Claude Code window and each of the ${COUNT} biomes swaps in with a block wipe; then the Party pane slides in and agents spawn as mobs, a creeper blowing up; it ends on a hotbar of every biome and the install command.">` +
     `<title>Overworld for Claude Code: trailer</title>` +
     `<style>text{font-family:${SANS}}${css}` +
     `@media (prefers-reduced-motion:reduce){*{animation:none!important}[class^="tr"]{opacity:0}.trfinal,.trfinal *{opacity:1!important;transform:none!important}}</style>` +

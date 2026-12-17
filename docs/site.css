@@ -437,7 +437,7 @@ h3 { font-size: 19px; font-weight: 700; line-height: 1.3; }
 .tooltip.is-new { animation: pop .36s steps(3, end); }
 @keyframes pop { from { transform: translateY(6px); opacity: .2; } to { transform: none; opacity: 1; } }
 .hotbar {
-  display: flex; gap: 0;
+  display: grid; grid-template-columns: repeat(9, auto); justify-content: center; gap: 0;
   padding: 6px;
   background: #3a3d45;
   border: 3px solid var(--edge);
@@ -451,7 +451,8 @@ h3 { font-size: 19px; font-weight: 700; line-height: 1.3; }
   box-shadow: var(--sunk);
   cursor: pointer;
 }
-.hotbar button + button { margin-left: -3px; }
+.hotbar button { margin: 0 0 -3px -3px; }
+.hotbar button:nth-child(9n + 1) { margin-left: 0; }
 .hotbar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; image-rendering: pixelated; filter: saturate(.85) brightness(.85); transition: filter .2s steps(2, end); }
 .hotbar i {
   position: absolute; right: 6px; bottom: 3px;
@@ -495,7 +496,7 @@ h3 { font-size: 19px; font-weight: 700; line-height: 1.3; }
   display: flex; align-items: center; gap: 20px 32px; flex-wrap: wrap;
 }
 .spares > p { color: var(--soft); flex: 1 1 260px; }
-.spares ul { display: flex; gap: 12px; flex-wrap: wrap; }
+.spares ul { flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 12px 4px; }
 .spares li { display: grid; justify-items: center; gap: 6px; font-size: 13px; color: var(--soft); }
 
 .facts { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -617,8 +618,9 @@ h3 { font-size: 19px; font-weight: 700; line-height: 1.3; }
   .cheats dl > div { grid-template-columns: 1fr; }
   .steps li { grid-template-columns: 1fr; padding: 20px; }
   .steps li::before { grid-row: auto; width: 40px; height: 40px; font-size: 16px; }
-  .hotbar { display: grid; grid-template-columns: repeat(5, 1fr); }
-  .hotbar button + button { margin-left: 0; }
+  .hotbar { grid-template-columns: repeat(6, auto); }
+  .hotbar button, .hotbar button:nth-child(9n + 1) { margin: 0; }
+  .hotbar i { display: none; } /* the bar wraps six to a row here, so row numbers would mislead */
   .moon { top: 28px; width: 40px; height: 40px; }
   .moon::before { width: 8px; height: 8px; left: 8px; top: 20px; }
   .moon::after { width: 6px; height: 6px; left: 22px; top: 8px; }
