@@ -2,6 +2,27 @@
 
 All notable changes to Overworld. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-17
+
+### Added
+
+- Seven new biomes, seventeen in total now:
+  - **Village** (emerald): plank houses with lit windows, a swinging bell, a well, a wheat field and torches.
+  - **Mangrove Swamp** (olive): arched roots over murky water, lily pads, fireflies and a witch's hut on stilts.
+  - **Mushroom Fields** (mauve): a mushroom island at dusk, giant red and brown mushrooms, the sea all around.
+  - **Frozen Peaks** (ice): snowy peaks at dawn, packed ice, wind off the ridges and a goat on a ledge.
+  - **Pale Garden** (silver): pale oaks hung with moss, eyeblossoms glowing orange and a creaking heart.
+  - **Dripstone Caves** (umber): dripstone dripping into a pool, copper in the walls, glow lichen and daylight.
+  - **Trial Chambers** (periwinkle): tuff and copper halls, copper bulbs, a trial spawner and a vault.
+- Nine new mobs: the iron golem, villager, slime, mooshroom, goat, creaking, bat, breeze and bogged. They live in the new biomes and join the spares for custom agents.
+- `Defs.vertical` takes an optional opacity per stop, for fog and haze without filters.
+
+### Changed
+
+- `/overworld` lines its columns up to the longest biome name.
+- The trailer tours all seventeen biomes in a 65-second loop, and its finale hotbar sits in rows of nine.
+- The site's hotbar holds nine slots to a row; number keys 1 to 9 pick a slot in the row you're on.
+
 ## [1.1.0] - 2026-11-22
 
 ### Added

@@ -11,16 +11,30 @@
       alt: 'Sakura Night: cherry trees under a pink moon, swaying lanterns and drifting petals, a fox and a frog by a pond' },
     { id: 'meadow', title: 'Meadow', blurb: 'Green · light. A sunny morning in the plains, for the light mode people.', tint: '#f2f6f0', op: 0.62, accent: '#1f5e35', glow: '#8fd08a', add: '#1f5e35', del: '#9c2c24', shades: ['#eef3ec', '#f5f8f3', '#ffffff', '#17211a', '#3a4a3e', '#4b5a50'], light: true,
       alt: 'Meadow: a sunny morning in the plains, clouds drifting over green hills, a little house, a cat and a bee' },
+    { id: 'village', title: 'Village', blurb: 'Emerald · dark. Lit windows, a bell and a wheat field, an iron golem on watch.', tint: '#0c0f18', op: 0.56, accent: '#6ee39a', glow: '#6ee39a', add: '#9ed6a6', del: '#ff8a8a', shades: ['#0c0f18', '#111521', '#161c2a', '#ecf0f8', '#c4cada', '#a3abbd'],
+      alt: 'Village: a village at night, lit windows, a swinging bell, a well, a wheat field and torches, an iron golem on watch beside a villager' },
     { id: 'jungle', title: 'Jungle', blurb: 'Green · dark. Giant trees, vines and bamboo, a mossy temple, a panda and a parrot.', tint: '#0b130c', op: 0.56, accent: '#a6e06a', glow: '#a6e06a', add: '#7fd8b0', del: '#ff8a8a', shades: ['#0b130c', '#101a11', '#152216', '#e8f2e6', '#c2d6be', '#9fb89a'],
       alt: 'Jungle: giant jungle trees with swaying vines, bamboo, a mossy temple and fireflies, a panda and a parrot' },
+    { id: 'swamp', title: 'Mangrove Swamp', blurb: 'Olive · dark. Arched roots over murky water, a witch hut and a slime.', tint: '#0d120f', op: 0.56, accent: '#c6d876', glow: '#c6d876', add: '#8fd6a2', del: '#ff8a8a', shades: ['#0d120f', '#121915', '#18211b', '#eaf0e8', '#c4d0c2', '#a2b29f'],
+      alt: 'Mangrove Swamp: mangroves with arched roots over murky water, lily pads and fireflies, a witch hut on stilts, a slime and a frog on the bank' },
+    { id: 'mushroom', title: 'Mushroom Fields', blurb: 'Mauve · dark. Giant mushrooms on an island at dusk, and two mooshrooms.', tint: '#151117', op: 0.56, accent: '#e0a6d8', glow: '#e0a6d8', add: '#9ed6a6', del: '#ff8a8a', shades: ['#151117', '#1c171f', '#241d27', '#f4ecf4', '#d6c8d8', '#b6a6b8'],
+      alt: 'Mushroom Fields: a mushroom island at dusk, a giant red and a giant brown mushroom, spores drifting, the sea all round, a mooshroom and her calf' },
     { id: 'desert', title: 'Desert Night', blurb: 'Gold · dark. Stars over the dunes, a temple, and a creeper near a cat.', tint: '#14110b', op: 0.56, accent: '#f0c060', glow: '#f0c060', add: '#9ed6a6', del: '#ff8a8a', shades: ['#14110b', '#1b170f', '#231e14', '#f5ecd9', '#d8cbb0', '#b5a88c'],
       alt: 'Desert Night: a starry sky over the dunes, a temple with candles, cacti, a creeper and a cat' },
     { id: 'badlands', title: 'Badlands', blurb: 'Orange · dark. Striped mesas at sunset, an old mineshaft and an armadillo.', tint: '#160e0a', op: 0.56, accent: '#f2955a', glow: '#f2955a', add: '#9ed69a', del: '#ff8a8a', shades: ['#160e0a', '#1e130e', '#271912', '#f6ebe2', '#dccabd', '#bba594'],
       alt: 'Badlands: banded terracotta mesas at sunset, an old mineshaft and dead bushes, an armadillo and a wolf' },
     { id: 'aurora', title: 'Aurora', blurb: 'Mint · dark. Northern lights over the snowy taiga.', tint: '#0b1014', op: 0.56, accent: '#8fe8c0', glow: '#8fe8c0', add: '#a6e08a', del: '#ff8a8a', shades: ['#0b1014', '#10171c', '#162026', '#e8f3f2', '#c0d4d2', '#9db5b3'],
       alt: 'Aurora: northern lights rippling over snowy peaks, spruces and an igloo, a snow fox and a wolf in the snow' },
+    { id: 'peaks', title: 'Frozen Peaks', blurb: 'Ice · dark. Snowy peaks at a cold dawn, packed ice and a goat on a ledge.', tint: '#0c1119', op: 0.56, accent: '#a8daf6', glow: '#a8daf6', add: '#a6e08a', del: '#ff8a8a', shades: ['#0c1119', '#111824', '#17202e', '#ecf2f8', '#c4d0de', '#a2b0c2'],
+      alt: 'Frozen Peaks: jagged snowy mountains at a cold dawn, packed ice and powder snow, wind off the ridges, a goat on a ledge and another below with a snow fox' },
+    { id: 'pale', title: 'Pale Garden', blurb: 'Silver · dark. A colourless grove, glowing eyeblossoms and a creaking.', tint: '#111312', op: 0.58, accent: '#d0d6c4', glow: '#d0d6c4', add: '#a6d69a', del: '#ff8a8a', shades: ['#111312', '#171a18', '#1e211f', '#eef0ea', '#c8ccc2', '#a6aba0'],
+      alt: 'Pale Garden: a colourless grove at night, pale oaks hung with moss, eyeblossoms glowing orange, a creaking heart in a trunk, a creaking and a wolf' },
     { id: 'ocean', title: 'Ocean', blurb: 'Blue · dark. Sunbeams on the sea floor, a shipwreck and a glow squid.', tint: '#08111f', op: 0.56, accent: '#7ab8ff', glow: '#7ab8ff', add: '#8fd6a2', del: '#ff8a8a', shades: ['#08111f', '#0d1828', '#122033', '#e8f0fa', '#bfcde0', '#9db0c8'],
       alt: 'Ocean: sunbeams through the water, kelp, coral and a shipwreck on the sea floor, an axolotl and a glow squid' },
+    { id: 'dripstone', title: 'Dripstone Caves', blurb: 'Umber · dark. Dripstone dripping into a pool, glow lichen and bats.', tint: '#14100e', op: 0.56, accent: '#e0b48a', glow: '#e0b48a', add: '#9ad8a8', del: '#ff8a8a', shades: ['#14100e', '#1b1613', '#231c18', '#f4ebe4', '#d6c8bc', '#b5a597'],
+      alt: 'Dripstone Caves: pointed dripstone dripping into a still pool, copper in the walls, glow lichen, a shaft of daylight, two bats and an axolotl' },
+    { id: 'trial', title: 'Trial Chambers', blurb: 'Periwinkle · dark. Tuff and copper halls, a trial spawner and a breeze.', tint: '#121312', op: 0.56, accent: '#a9b9f2', glow: '#a9b9f2', add: '#9ed6a6', del: '#ff8a8a', shades: ['#121312', '#181a18', '#1f211f', '#f2f3ee', '#c8cbc2', '#a7aaa2'],
+      alt: 'Trial Chambers: a buried hall of tuff and copper, glowing copper bulbs, a trial spawner and a vault, a breeze spinning beside a bogged' },
     { id: 'end', title: 'The End', blurb: 'Violet · dark. End cities, crystal pillars and a dragon passing over.', tint: '#0e0b16', op: 0.56, accent: '#c7aaff', glow: '#c7aaff', add: '#9ed6a6', del: '#f08a9a', shades: ['#0e0b16', '#14101f', '#1a1528', '#eeeaf7', '#c7bfdc', '#a59cbf'],
       alt: 'The End: glowing end city towers, crystal pillars, chorus plants, a dragon gliding past and two endermen' },
     { id: 'nether', title: 'Nether', blurb: 'Crimson · dark. A fortress bridge over lava, crimson fungi and a ghast.', tint: '#150c0b', op: 0.56, accent: '#ff7a85', glow: '#ff7a85', add: '#9ed69a', del: '#ffa08a', shades: ['#150c0b', '#1d1110', '#251715', '#f3e9e6', '#d3c2bd', '#b5a099'],
@@ -191,7 +205,9 @@
 
   chips.forEach(chip => chip.addEventListener('click', () => choose(chip, false)))
 
-  // Radio-group keys: arrows move along the hotbar (and wrap), Home/End jump to the ends, 1 to 9 and 0 pick a slot, like a real hotbar.
+  // Radio-group keys: arrows move along the hotbar (and wrap), Home/End jump to the ends, and 1 to 9 pick a
+  // slot in the focused row, like a real hotbar. The bar holds nine slots to a row.
+  const ROW = 9
   picker.addEventListener('keydown', e => {
     const i = chips.indexOf(document.activeElement)
     if (i < 0) return
@@ -200,7 +216,7 @@
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + chips.length) % chips.length
     else if (e.key === 'Home') n = 0
     else if (e.key === 'End') n = chips.length - 1
-    else if (/^[0-9]$/.test(e.key)) n = Math.min(chips.length - 1, e.key === '0' ? 9 : Number(e.key) - 1)
+    else if (/^[1-9]$/.test(e.key)) n = Math.min(chips.length - 1, Math.floor(i / ROW) * ROW + Number(e.key) - 1)
     if (n < 0) return
     e.preventDefault()
     choose(chips[n], true)

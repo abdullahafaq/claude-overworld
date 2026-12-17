@@ -27,7 +27,10 @@ test('/overworld lists every biome', async ($, on) => {
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
 
   const listed = await $.command.run(typed(''))
-  for (const name of ['Sakura Night', 'Meadow', 'Jungle', 'Desert Night', 'Badlands', 'Aurora', 'Ocean', 'The End', 'Nether', 'Deep Dark']) {
+  for (const name of [
+    'Sakura Night', 'Meadow', 'Village', 'Jungle', 'Mangrove Swamp', 'Mushroom Fields', 'Desert Night', 'Badlands', 'Aurora',
+    'Frozen Peaks', 'Pale Garden', 'Ocean', 'Dripstone Caves', 'Trial Chambers', 'The End', 'Nether', 'Deep Dark',
+  ]) {
     expect(listed.text).toContain(name)
   }
 })
@@ -51,6 +54,21 @@ test('switching biome sets the theme and remembers it', async ($, on) => {
 
   await $.command.run(typed('still'))
   expect(scenes.at(-1)).toBe('overworld-ocean-still')
+})
+
+test('a biome can be picked by its full title as well as its id', async ($, on) => {
+  mock.store(on)
+  const scenes: string[] = []
+  on('command.register', () => ({ value: { command: 'overworld' } }))
+  on('theme.set', (_, e) => {
+    scenes.push(String((e as { backdrop?: { scene?: string } }).backdrop?.scene))
+    return { value: { isDrawn: true, requestId: 'look' } }
+  })
+
+  await $.command.run(typed('pale garden'))
+  expect(scenes.at(-1)).toBe('overworld-pale')
+  await $.command.run(typed('trial'))
+  expect(scenes.at(-1)).toBe('overworld-trial')
 })
 
 test('an unknown biome gets a friendly answer, not a crash', async ($, on) => {
